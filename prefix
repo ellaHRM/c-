@@ -1,0 +1,39 @@
+using System;
+
+public class MainClass
+{
+    public static void Main()
+    {
+        int count = int.Parse(Console.ReadLine());
+        string[] map = new string[count];
+        string prefix = "";
+        bool flag = true;
+        
+        //1.Сформировали массив со всевозможными вариантами
+        for (int i=0; i<count; i++)
+        {
+            map[i] = Console.ReadLine();
+        }
+
+        //2.Сортируем массив по длине строк (от меньшей к большей), это нужно чтобы не было ошибки несуществующего элемента при последующем переборе
+        Array.Sort(map, (a, b) => a.Length.CompareTo(b.Length));
+
+        //3.Начинаем перебор и поиск одинаковых последовательностей префикса, путем сравнения и записи совпадающих элементов в строку-шаблон
+        for (int i=0; i<map[0].Length; i++)
+        {
+            char a = map[0][i];//идем посивольно по строке
+            for(int j=0; j<count; j++)
+            {
+                flag = (map[j][i] == a) ? true : false;
+                if(!flag){break;}
+            }
+            
+            if(flag == true){prefix += a;}
+            else {break;}
+        }
+
+        Console.WriteLine(prefix != "" ? prefix : "НЕТ");
+
+    }
+
+}
